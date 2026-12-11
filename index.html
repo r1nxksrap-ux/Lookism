@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0b0d13">
+<title>LOOKISM: Двойная жизнь — фан-игра</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="game">
+
+  <!-- ГЛАВНОЕ МЕНЮ -->
+  <div id="menu" class="screen">
+    <div class="menu-bg"></div>
+    <div class="menu-inner">
+      <div class="menu-title">
+        <h1>LOOKISM</h1>
+        <p class="menu-sub">д в о й н а я &nbsp; ж и з н ь</p>
+        <p class="menu-note">фан-игра по мотивам вебтуна · мирная школьная арка</p>
+      </div>
+      <div class="menu-buttons">
+        <button id="btn-continue" class="mbtn hidden">Продолжить</button>
+        <button id="btn-new" class="mbtn primary">Новая история</button>
+        <button id="btn-eps" class="mbtn">Эпизоды</button>
+        <button id="btn-chars" class="mbtn">Персонажи</button>
+        <button id="btn-settings" class="mbtn">Настройки</button>
+        <button id="btn-fs" class="mbtn small">На весь экран</button>
+      </div>
+      <p class="menu-foot">неофициальный фан-проект · весь арт нарисован кодом</p>
+    </div>
+  </div>
+
+  <!-- ВЫБОР ЭПИЗОДА -->
+  <div id="eps" class="screen hidden">
+    <h2 class="panel-title">Эпизоды</h2>
+    <div id="eps-list" class="eps-list"></div>
+    <button class="mbtn back" data-back>Назад</button>
+  </div>
+
+  <!-- ГАЛЕРЕЯ ПЕРСОНАЖЕЙ -->
+  <div id="chars" class="screen hidden">
+    <h2 class="panel-title">Персонажи</h2>
+    <div id="chars-list" class="chars-grid"></div>
+    <button class="mbtn back" data-back>Назад</button>
+  </div>
+
+  <!-- НАСТРОЙКИ -->
+  <div id="settings" class="screen hidden">
+    <h2 class="panel-title">Настройки</h2>
+    <div class="settings-row">
+      <span>Скорость текста</span>
+      <input id="set-speed" type="range" min="5" max="60" value="24">
+    </div>
+    <div class="settings-row">
+      <span>Эффект зерна (кинематографичность)</span>
+      <input id="set-grain" type="checkbox" checked>
+    </div>
+    <p class="hint">Прогресс хранится в самом браузере (localStorage).<br>Не удаляй данные сайта, если не хочешь потерять сохранение.</p>
+    <button class="mbtn back" data-back>Назад</button>
+  </div>
+
+  <!-- ИГРА -->
+  <div id="play" class="screen hidden">
+    <div id="bg"></div>
+    <div id="letterbox-top" class="lb"></div>
+    <div id="letterbox-bottom" class="lb"></div>
+
+    <div id="hud" class="hidden">
+      <div id="hud-title"></div>
+      <div id="hud-objective"></div>
+      <div id="hud-right">
+        <button id="btn-rel" title="Отношения">♥</button>
+        <button id="btn-menu" title="Меню">≡</button>
+      </div>
+    </div>
+
+    <div id="stage"></div>
+
+    <!-- Диалоговое окно -->
+    <div id="dlg" class="hidden">
+      <div id="dlg-portrait"></div>
+      <div id="dlg-main">
+        <div id="dlg-name"></div>
+        <div id="dlg-text"></div>
+        <div id="dlg-next">▼</div>
+      </div>
+    </div>
+
+    <!-- Нарратор -->
+    <div id="narr" class="hidden"><div id="narr-text"></div><div id="narr-next">▼</div></div>
+
+    <!-- Выбор -->
+    <div id="choice" class="hidden">
+      <div id="choice-prompt"></div>
+      <div id="choice-opts"></div>
+    </div>
+
+    <!-- QTE -->
+    <div id="qte" class="hidden">
+      <div id="qte-ring"><div id="qte-core"></div></div>
+      <div id="qte-label"></div>
+    </div>
+
+    <!-- Катсцена -->
+    <div id="cutscene" class="hidden">
+      <div id="cut-bg"></div>
+      <div id="cut-art"></div>
+      <div id="cut-text"></div>
+      <div id="cut-sub"></div>
+      <button id="cut-skip">Пропустить ▸</button>
+    </div>
+
+    <!-- Итоги эпизода: отношения -->
+    <div id="recap" class="hidden">
+      <h2 id="recap-title"></h2>
+      <div id="recap-list"></div>
+      <button id="recap-next" class="mbtn primary">Дальше</button>
+    </div>
+
+    <!-- Конец эпизода -->
+    <div id="epend" class="hidden">
+      <h2>Эпизод пройден</h2>
+      <div id="epend-buttons">
+        <button id="epend-next" class="mbtn primary">Следующий эпизод</button>
+        <button id="epend-menu" class="mbtn">В меню</button>
+      </div>
+    </div>
+
+    <!-- Пауза -->
+    <div id="pause" class="hidden">
+      <h2>Пауза</h2>
+      <button id="pause-resume" class="mbtn primary">Вернуться</button>
+      <button id="pause-rel" class="mbtn">Отношения</button>
+      <button id="pause-quit" class="mbtn">Выйти в меню</button>
+    </div>
+
+    <!-- Отношения -->
+    <div id="relpanel" class="hidden">
+      <h2>Отношения</h2>
+      <div id="rel-list"></div>
+      <button class="mbtn back" id="rel-close">Закрыть</button>
+    </div>
+  </div>
+
+  <!-- Поворот экрана -->
+  <div id="rotate-overlay">
+    <div class="rotate-icon">⟳</div>
+    <p>Поверни телефон горизонтально</p>
+    <p class="rotate-sub">игра идёт только в ландшафтном режиме</p>
+  </div>
+
+  <div id="grain"></div>
+  <div id="flash"></div>
+</div>
+
+<script src="js/characters.js"></script>
+<script src="js/scenes.js"></script>
+<script src="js/story/ep1.js"></script>
+<script src="js/story/ep2.js"></script>
+<script src="js/story/ep3.js"></script>
+<script src="js/story/ep4.js"></script>
+<script src="js/story/ep5.js"></script>
+<script src="js/story/ep6.js"></script>
+<script src="js/story/ep7.js"></script>
+<script src="js/engine.js"></script>
+</body>
+</html>
